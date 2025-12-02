@@ -3,8 +3,8 @@
     Sub MainForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
         ' myRectangles.Add(New Rectangle(10, 10, 100, 50))
-        myRectangles.Add(New Rectangle(25, 25, 450, 550))
-        ' myRectangles.Add(New Rectangle(250, 20, 50, 50))
+        myRectangles.Add(New Rectangle(25, 25, 450, 575))
+        ' myRectangles.Add(New Rectangle(325, 20, 50, 50))
 
         ' Force the form to repaint to show the initial boxes
         Me.Invalidate()
@@ -21,7 +21,8 @@
     End Sub
 
     Private Sub TextBox_TextChanged(sender As Object, e As EventArgs) _
-    Handles txtIDSN.TextChanged, txtTagType.TextChanged, lblObjectID.TextChanged
+    Handles txtIDSN.TextChanged, txtTagType.TextChanged, txtObjectID.TextChanged, txtOwner.TextChanged, txtSource.TextChanged,
+            txtMessage.TextChanged
 
         Me.txtStatus.Text = ""
         Dim totalChars As Integer = GetTotalCharacters(Me)
@@ -30,7 +31,7 @@
 
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnWrite.Click
 
 
     End Sub
@@ -53,5 +54,11 @@
 
     End Function
 
+    Private Sub lblObjectID_Click(sender As Object, e As EventArgs) Handles lblObjectID.Click
 
+    End Sub
+
+    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles lblOwner.Click
+
+    End Sub
 End Class
