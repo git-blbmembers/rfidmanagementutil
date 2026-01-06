@@ -1,4 +1,4 @@
-﻿Module DLLFunctions
+Module DLLFunctions
     Public keySlot As Long = 9
     Public Declare Function CommConnectPort Lib "MifareAPI.dll" (ByVal comport As UShort) As UShort
     Public Declare Sub DisconnectAll Lib "MifareAPI.dll" ()
@@ -64,4 +64,3 @@
     Public Declare Function setLEDCtrl_iPad6 Lib "MifareAPI.dll" (ByVal value As Short) As UShort
     Public Declare Function setLEDCtrl_iRedLEDState Lib "MifareAPI.dll" (ByVal value As Short) As UShort
     Public Declare Function usbConnect Lib "MifareAPI.dll" () As UShort
-End Module
