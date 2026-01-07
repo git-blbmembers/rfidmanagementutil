@@ -64,6 +64,7 @@ Partial Class MainForm
         Me.ExitToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.btnBuildStr = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
+        Me.Button3 = New System.Windows.Forms.Button()
         Me.MenuStrip1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -257,18 +258,18 @@ Partial Class MainForm
         '
         'btnGetID
         '
-        Me.btnGetID.Location = New System.Drawing.Point(346, 178)
+        Me.btnGetID.Location = New System.Drawing.Point(298, 125)
         Me.btnGetID.Name = "btnGetID"
-        Me.btnGetID.Size = New System.Drawing.Size(71, 31)
+        Me.btnGetID.Size = New System.Drawing.Size(64, 26)
         Me.btnGetID.TabIndex = 22
         Me.btnGetID.Text = "Get ID"
         Me.btnGetID.UseVisualStyleBackColor = True
         '
         'Button1
         '
-        Me.Button1.Location = New System.Drawing.Point(765, 179)
+        Me.Button1.Location = New System.Drawing.Point(298, 184)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(71, 31)
+        Me.Button1.Size = New System.Drawing.Size(64, 26)
         Me.Button1.TabIndex = 36
         Me.Button1.Text = "Get ID"
         Me.Button1.UseVisualStyleBackColor = True
@@ -438,27 +439,37 @@ Partial Class MainForm
         '
         'btnBuildStr
         '
-        Me.btnBuildStr.Location = New System.Drawing.Point(345, 138)
+        Me.btnBuildStr.Location = New System.Drawing.Point(298, 98)
         Me.btnBuildStr.Name = "btnBuildStr"
-        Me.btnBuildStr.Size = New System.Drawing.Size(71, 34)
+        Me.btnBuildStr.Size = New System.Drawing.Size(64, 26)
         Me.btnBuildStr.TabIndex = 40
         Me.btnBuildStr.Text = "Build Str"
         Me.btnBuildStr.UseVisualStyleBackColor = True
         '
         'Button2
         '
-        Me.Button2.Location = New System.Drawing.Point(351, 218)
+        Me.Button2.Location = New System.Drawing.Point(298, 157)
         Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(64, 25)
+        Me.Button2.Size = New System.Drawing.Size(64, 21)
         Me.Button2.TabIndex = 41
-        Me.Button2.Text = "Button2"
+        Me.Button2.Text = "MOD"
         Me.Button2.UseVisualStyleBackColor = True
+        '
+        'Button3
+        '
+        Me.Button3.Location = New System.Drawing.Point(368, 98)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(63, 23)
+        Me.Button3.TabIndex = 42
+        Me.Button3.Text = "Ctlr Beep"
+        Me.Button3.UseVisualStyleBackColor = True
         '
         'MainForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(909, 635)
+        Me.Controls.Add(Me.Button3)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.btnBuildStr)
         Me.Controls.Add(Me.btnReadTag)
@@ -551,4 +562,5 @@ Partial Class MainForm
     Friend WithEvents ExitToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents btnBuildStr As Button
     Friend WithEvents Button2 As Button
+    Friend WithEvents Button3 As Button
 End Class

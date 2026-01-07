@@ -1,9 +1,12 @@
-﻿Imports System.Text
+﻿Option Explicit On
 
+Imports System.Text
 
 Public Class MainForm
     Private myRectangles As New List(Of Rectangle)()
     Sub MainForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+        Dim RWConnect As New IdeasRW
 
         ' myRectangles.Add(New Rectangle(10, 10, 100, 50))
         myRectangles.Add(New Rectangle(25, 25, 450, 575))
@@ -11,6 +14,16 @@ Public Class MainForm
 
         ' Force the form to repaint to show the initial boxes
         Me.Invalidate()
+
+        If RWConnect.ConnectUSBDevice() <> True Then
+            MessageBox.Show("Connection to USB reader not found!", "USB Device Not Detected...", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Me.btnReadTag.Enabled = False
+            Me.btnWrite.Enabled = False
+        Else
+            Dim NumDevices As Short = RWConnect.DeviceCount
+            txtStatus.Text = String.Format("Writer Connected! Number of devices found: {0:D}", NumDevices)
+            Beep()
+        End If
 
     End Sub
     Private Sub MainForm_Paint(sender As Object, e As PaintEventArgs) Handles MyBase.Paint
@@ -36,15 +49,17 @@ Public Class MainForm
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnWrite.Click
 
-
         ' Dim dataString As String = "Object ID:,a,Owner:,Isabella Salerno,Grandpa Ron"
         ',Owner:,Isabella Salerno,Grandpa Ron
 
         Dim RWData As New IdeasRW
+        Dim Test1 As String = "Tag Type:|NFC-MMFYB-55|Tag ID:|60E40812|Object ID:|ILAa100001|Owner ID:|John Sirico|#"
+        Dim Test2 As String = "Tag Type:|NFC-MMFYB-55|Tag ID:|60E40812|Object ID:|ILAa100001|Owner ID:|John Sirico|Source ID:|Grandpa|#" 'Message:|Hello John, please enjoy this book a book from Grandpa!|#"
 
         'Dim dataString As String = GetFormData()
-        Dim datastring2 As String = "Tag Type:|NFC-MMFYB-55|Tag ID:|60E40812|Object ID:|ILAa100001|#" 'Owner ID:|John Sirico|Source ID:|Grandpa|Message:|Hello John, please enjoy this book a book from Grandpa!"
-        RWData.WriteData(datastring2)
+        Dim datastring2 As String = Test2
+
+        RWData.WriteData2(datastring2)
 
     End Sub
 
@@ -66,7 +81,7 @@ Public Class MainForm
 
     End Function
 
-    Private Sub btnConnect_Click(sender As Object, e As EventArgs) Handles btnConnect.Click
+    Private Sub BtnConnect_Click(sender As Object, e As EventArgs) Handles btnConnect.Click
 
         Dim RWConnect As New IdeasRW
 
@@ -79,7 +94,7 @@ Public Class MainForm
 
     End Sub
 
-    Private Sub btnGetID_Click(sender As Object, e As EventArgs) Handles btnGetID.Click
+    Private Sub BtnGetID_Click(sender As Object, e As EventArgs) Handles btnGetID.Click
 
         Dim CardID As New IdeasRW
         MessageBox.Show(CardID.GetCardID())
@@ -93,27 +108,38 @@ Public Class MainForm
         'Dim isblank As Boolean = Blank.IsCardBlankManaged(16)
     End Sub
 
-    Private Sub btnReadTag_Click(sender As Object, e As EventArgs) Handles btnReadTag.Click
+    Private Sub BtnReadTag_Click(sender As Object, e As EventArgs) Handles btnReadTag.Click
 
         Dim ReadCardData As New IdeasRW
-        Dim delimString As String = ""
+        Dim RWConnect As New IdeasRW
 
-        delimString = ReadCardData.ReadData()
+        If RWConnect.ConnectUSBDevice() <> True Then
+            MessageBox.Show("Connection to USB reader not found!", "USB Device Not Detected...", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+        Else
+            Dim NumDevices As Short = RWConnect.DeviceCount
+
+            txtStatus.Text = String.Format("Writer Connected! Number of devices found: {0:D}", NumDevices)
+        End If
+
+
+        Dim delimString As String
+        delimString = ReadCardData.ReadData2()
 
         Debug.Print(delimString)
 
         Dim parseString() As String
-
         parseString = delimString.Split("|")
 
         For Each str As String In parseString
             Debug.Print(str)
         Next
+
     End Sub
 
     Private Function GetFormData() As String
 
         Const DELIM = "|"
+        Const EOS = "#"
 
         Dim fieldBuilder As New StringBuilder()
 
@@ -123,7 +149,7 @@ Public Class MainForm
         fieldBuilder.Append(DELIM).Append("Object ID:").Append(DELIM).Append(txtObjectID.Text)
         fieldBuilder.Append(DELIM).Append("Owner ID:").Append(DELIM).Append(txtOwner.Text)
         fieldBuilder.Append(DELIM).Append("Source ID:").Append(DELIM).Append(txtSource.Text)
-        fieldBuilder.Append(DELIM).Append("Message:").Append(DELIM).Append(txtMessage.Text)
+        fieldBuilder.Append(DELIM).Append("Message:").Append(DELIM).Append(EOS).Append(txtMessage.Text)
 
         ' Convert to string
         Dim result As String = fieldBuilder.ToString()
@@ -155,4 +181,14 @@ Public Class MainForm
         Next
 
     End Sub
+
+
+    Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
+
+        Dim ControlBeep As New IdeasRW
+
+        ControlBeep.ToggleBeep()
+
+    End Sub
+
 End Class
