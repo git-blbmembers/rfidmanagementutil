@@ -23,8 +23,8 @@ Public Class MainForm
 
         Dim RWConnect As New IdeasRW
 
-        myRectangles.Add(New Rectangle(25, 25, 355, 520))
-        myRectangles.Add(New Rectangle(400, 25, 355, 520))
+        myRectangles.Add(New Rectangle(25, 25, 355, 545))
+        myRectangles.Add(New Rectangle(400, 25, 355, 545))
 
         ' Force the form to repaint to show the initial boxes
         Me.Invalidate()
@@ -460,4 +460,9 @@ Public Class MainForm
     Private Sub BtnClrRTextBoxes_Click(sender As Object, e As EventArgs) Handles BtnClrRTextBoxes.Click
         ClearReadTextBoxes()
     End Sub
+
+    Private Sub Button1_Click_1(sender As Object, e As EventArgs) Handles Button1.Click
+        ClearTextBoxes()
+    End Sub
+
 End Class

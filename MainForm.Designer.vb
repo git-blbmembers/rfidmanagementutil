@@ -76,6 +76,7 @@ Partial Class MainForm
         Me.BtnCheckBlank = New System.Windows.Forms.Button()
         Me.BtnDisconWriter = New System.Windows.Forms.Button()
         Me.BtnClrRTextBoxes = New System.Windows.Forms.Button()
+        Me.Button1 = New System.Windows.Forms.Button()
         Me.MenuStrip1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -84,7 +85,7 @@ Partial Class MainForm
         Me.btnWrite.Font = New System.Drawing.Font("Arial", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnWrite.Location = New System.Drawing.Point(258, 497)
         Me.btnWrite.Name = "btnWrite"
-        Me.btnWrite.Size = New System.Drawing.Size(96, 27)
+        Me.btnWrite.Size = New System.Drawing.Size(100, 25)
         Me.btnWrite.TabIndex = 0
         Me.btnWrite.Text = "&Write Tag"
         Me.btnWrite.UseVisualStyleBackColor = True
@@ -246,7 +247,7 @@ Partial Class MainForm
         '
         Me.lblDeviceStatus.AutoSize = True
         Me.lblDeviceStatus.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblDeviceStatus.Location = New System.Drawing.Point(35, 563)
+        Me.lblDeviceStatus.Location = New System.Drawing.Point(35, 580)
         Me.lblDeviceStatus.Name = "lblDeviceStatus"
         Me.lblDeviceStatus.Size = New System.Drawing.Size(91, 13)
         Me.lblDeviceStatus.TabIndex = 19
@@ -257,9 +258,9 @@ Partial Class MainForm
         Me.btnConnect.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnConnect.Location = New System.Drawing.Point(38, 496)
         Me.btnConnect.Name = "btnConnect"
-        Me.btnConnect.Size = New System.Drawing.Size(108, 28)
+        Me.btnConnect.Size = New System.Drawing.Size(100, 25)
         Me.btnConnect.TabIndex = 21
-        Me.btnConnect.Text = "Connect Writer"
+        Me.btnConnect.Text = "C&onnect  Writer"
         Me.btnConnect.UseVisualStyleBackColor = True
         '
         'btnGetID
@@ -268,7 +269,7 @@ Partial Class MainForm
         Me.btnGetID.Name = "btnGetID"
         Me.btnGetID.Size = New System.Drawing.Size(75, 23)
         Me.btnGetID.TabIndex = 22
-        Me.btnGetID.Text = "Get UID"
+        Me.btnGetID.Text = "Get &UID"
         Me.btnGetID.UseVisualStyleBackColor = True
         '
         'lblTagCap
@@ -415,9 +416,9 @@ Partial Class MainForm
         'btnReadTag
         '
         Me.btnReadTag.Font = New System.Drawing.Font("Arial", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnReadTag.Location = New System.Drawing.Point(638, 497)
+        Me.btnReadTag.Location = New System.Drawing.Point(628, 495)
         Me.btnReadTag.Name = "btnReadTag"
-        Me.btnReadTag.Size = New System.Drawing.Size(93, 27)
+        Me.btnReadTag.Size = New System.Drawing.Size(100, 25)
         Me.btnReadTag.TabIndex = 38
         Me.btnReadTag.Text = "&Read Tag"
         Me.btnReadTag.UseVisualStyleBackColor = True
@@ -484,9 +485,9 @@ Partial Class MainForm
         '
         Me.btnBuildStr.Location = New System.Drawing.Point(274, 185)
         Me.btnBuildStr.Name = "btnBuildStr"
-        Me.btnBuildStr.Size = New System.Drawing.Size(75, 23)
+        Me.btnBuildStr.Size = New System.Drawing.Size(75, 24)
         Me.btnBuildStr.TabIndex = 40
-        Me.btnBuildStr.Text = "Build Str"
+        Me.btnBuildStr.Text = "Buil&d Str"
         Me.btnBuildStr.UseVisualStyleBackColor = True
         '
         'BtnPreload
@@ -495,7 +496,7 @@ Partial Class MainForm
         Me.BtnPreload.Name = "BtnPreload"
         Me.BtnPreload.Size = New System.Drawing.Size(75, 23)
         Me.BtnPreload.TabIndex = 43
-        Me.BtnPreload.Text = "PreLoad"
+        Me.BtnPreload.Text = "Pre&Load"
         Me.BtnPreload.UseVisualStyleBackColor = True
         '
         'BtnCardStatus
@@ -504,14 +505,14 @@ Partial Class MainForm
         Me.BtnCardStatus.Name = "BtnCardStatus"
         Me.BtnCardStatus.Size = New System.Drawing.Size(75, 23)
         Me.BtnCardStatus.TabIndex = 44
-        Me.BtnCardStatus.Text = "Card Status"
+        Me.BtnCardStatus.Text = "Card &Status"
         Me.BtnCardStatus.UseVisualStyleBackColor = True
         '
         'LblTagStatus
         '
         Me.LblTagStatus.AutoSize = True
         Me.LblTagStatus.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.LblTagStatus.Location = New System.Drawing.Point(35, 590)
+        Me.LblTagStatus.Location = New System.Drawing.Point(35, 607)
         Me.LblTagStatus.Name = "LblTagStatus"
         Me.LblTagStatus.Size = New System.Drawing.Size(73, 13)
         Me.LblTagStatus.TabIndex = 45
@@ -534,7 +535,7 @@ Partial Class MainForm
         '
         Me.LblDetectedUID.AutoSize = True
         Me.LblDetectedUID.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.LblDetectedUID.Location = New System.Drawing.Point(413, 590)
+        Me.LblDetectedUID.Location = New System.Drawing.Point(413, 607)
         Me.LblDetectedUID.Name = "LblDetectedUID"
         Me.LblDetectedUID.Size = New System.Drawing.Size(68, 13)
         Me.LblDetectedUID.TabIndex = 47
@@ -546,34 +547,45 @@ Partial Class MainForm
         Me.BtnCheckBlank.Name = "BtnCheckBlank"
         Me.BtnCheckBlank.Size = New System.Drawing.Size(75, 23)
         Me.BtnCheckBlank.TabIndex = 53
-        Me.BtnCheckBlank.Text = "Is Blank"
+        Me.BtnCheckBlank.Text = "Is  &Blank"
         Me.BtnCheckBlank.UseVisualStyleBackColor = True
         '
         'BtnDisconWriter
         '
         Me.BtnDisconWriter.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.BtnDisconWriter.Location = New System.Drawing.Point(148, 496)
+        Me.BtnDisconWriter.Location = New System.Drawing.Point(38, 530)
         Me.BtnDisconWriter.Name = "BtnDisconWriter"
-        Me.BtnDisconWriter.Size = New System.Drawing.Size(108, 28)
+        Me.BtnDisconWriter.Size = New System.Drawing.Size(100, 25)
         Me.BtnDisconWriter.TabIndex = 54
-        Me.BtnDisconWriter.Text = "Disconnect"
+        Me.BtnDisconWriter.Text = "Disco&nnect"
         Me.BtnDisconWriter.UseVisualStyleBackColor = True
         '
         'BtnClrRTextBoxes
         '
         Me.BtnClrRTextBoxes.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.BtnClrRTextBoxes.Location = New System.Drawing.Point(416, 496)
+        Me.BtnClrRTextBoxes.Location = New System.Drawing.Point(514, 494)
         Me.BtnClrRTextBoxes.Name = "BtnClrRTextBoxes"
-        Me.BtnClrRTextBoxes.Size = New System.Drawing.Size(108, 28)
+        Me.BtnClrRTextBoxes.Size = New System.Drawing.Size(100, 25)
         Me.BtnClrRTextBoxes.TabIndex = 55
         Me.BtnClrRTextBoxes.Text = "&Clear"
         Me.BtnClrRTextBoxes.UseVisualStyleBackColor = True
+        '
+        'Button1
+        '
+        Me.Button1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.Location = New System.Drawing.Point(148, 497)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(100, 25)
+        Me.Button1.TabIndex = 56
+        Me.Button1.Text = "&Clear"
+        Me.Button1.UseVisualStyleBackColor = True
         '
         'MainForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(779, 643)
+        Me.ClientSize = New System.Drawing.Size(779, 653)
+        Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.BtnClrRTextBoxes)
         Me.Controls.Add(Me.BtnDisconWriter)
         Me.Controls.Add(Me.BtnCheckBlank)
@@ -682,4 +694,5 @@ Partial Class MainForm
     Friend WithEvents BtnCheckBlank As Button
     Friend WithEvents BtnDisconWriter As Button
     Friend WithEvents BtnClrRTextBoxes As Button
+    Friend WithEvents Button1 As Button
 End Class
