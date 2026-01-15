@@ -1,5 +1,4 @@
 ﻿Option Explicit On
-
 Imports System.Diagnostics.Eventing.Reader
 Imports System.Net.Http.Headers
 Imports System.Reflection.Emit
@@ -17,6 +16,8 @@ Imports BLB_RfidUtility.IdeasRW
 Imports FormTextboxes = System.Windows.Forms.TextBox
 
 Public Class MainForm
+    Const Cardbytes As Integer = 720
+
     Private myRectangles As New List(Of Rectangle)()
     Sub MainForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
@@ -24,7 +25,6 @@ Public Class MainForm
 
         myRectangles.Add(New Rectangle(25, 25, 355, 520))
         myRectangles.Add(New Rectangle(400, 25, 355, 520))
-
 
         ' Force the form to repaint to show the initial boxes
         Me.Invalidate()
@@ -59,13 +59,9 @@ Public Class MainForm
         If StatusCode = "0x80" Then
             '    MessageBox.Show("RFID reader present... No RFID tag detected!", "Check RFID Tag!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Me.LblTagStatus.Text = "RFID Status: Tag not detected!"
-
         Else
             Me.LblTagStatus.Text = "RFID Status: Card Present!"
             Me.LblDetectedUID.Text = "UID"
-
-            ' Call GetUID()
-
         End If
         ' Example: beep when card is detected
         'If (StatusCode And MFSTATUS.CardOk_B1) <> 0 Then
@@ -78,13 +74,67 @@ Public Class MainForm
     Handles txtIDSN.TextChanged, txtTagType.TextChanged, txtObjectID.TextChanged, txtOwner.TextChanged, txtSource.TextChanged,
             txtMessage.TextChanged
 
-        Me.txtWriteStatus.Text = ""
-        Dim totalChars As Integer = GetTotalCharacters(Me)
+        Dim excludedNames As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase) From {"txtRTagType", "txtRIDSN", "txtRObjectID", "txtROwner", "txtRSource", "txtRMessage"}
 
-        Me.txtWriteStatus.Text = "Total characters: " & totalChars.ToString()
+        Me.LblTagStatus.Text = ""
+        Dim totalChars As Integer = GetTotalCharacters(Me, excludedNames)
+
+        Me.LblTagStatus.Text = "Total characters: " & totalChars.ToString()
+
+        lblBytesRemaining.Text = "Bytes Remaining: " & (Cardbytes - CInt(totalChars))
+        lblBytesWrite.Text = "Bytes To Write: " & totalChars
+
+        If CInt(totalChars) = Cardbytes Then
+
+            Dim sTotalCardBytes As String = Cardbytes.ToString
+            MessageBox.Show(sTotalCardBytes & "k total bytes for writing reached!", "Max Data Reached!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+
+        End If
 
     End Sub
 
+    Private Sub TextBox_KeyPress(sender As Object, e As KeyPressEventArgs) _
+    Handles txtIDSN.KeyPress, txtTagType.KeyPress, txtObjectID.KeyPress, txtOwner.KeyPress, txtSource.KeyPress, txtMessage.KeyPress
+
+        Dim excludedNames As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase) From {"txtRTagType", "txtRIDSN", "txtRObjectID", "txtROwner", "txtRSource", "txtRMessage"}
+
+        Dim totalChars As Integer = GetTotalCharacters(Me, excludedNames)
+
+        ' Block new input if limit reached (but allow Backspace/Delete)
+        If totalChars >= Cardbytes AndAlso Not Char.IsControl(e.KeyChar) Then
+            e.Handled = True ' Cancels the key input
+            Dim sTotalCardBytes As String = Cardbytes.ToString
+            MessageBox.Show(sTotalCardBytes & "k total bytes for writing reached!", "Max Data Reached!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+        End If
+
+    End Sub
+
+    Private Sub ClearTextBoxes()
+
+        txtIDSN.Clear()
+        txtTagType.Clear()
+        txtObjectID.Clear()
+        txtOwner.Clear()
+        txtSource.Clear()
+        txtMessage.Clear()
+
+    End Sub
+
+    Private Sub ClearReadTextBoxes()
+
+        If Me.InvokeRequired Then
+            Me.Invoke(New MethodInvoker(AddressOf ClearReadTextBoxes))
+            Return
+        End If
+
+        txtRIDSN.Clear()
+        txtRTagType.Clear()
+        txtRObjectID.Clear()
+        txtROwner.Clear()
+        txtRSource.Clear()
+        txtRMessage.Clear()
+
+    End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles btnWrite.Click
 
         'Dim Test1 As String = "Tag Type:|NFC-MMFYB-55|Tag ID:|60E40812|Object ID:|ILAa100001|Owner ID:|John Sirico|#"
@@ -118,31 +168,30 @@ Public Class MainForm
 
         If RWConnect.ConnectUSBDWriter() = True Then
             NumDevices = RWConnect.GetDeviceCount
-            txtWriteStatus.ForeColor = Color.Green
-            txtWriteStatus.Text = String.Format("Writer Connected! Number of devices found: {0:D}", NumDevices)
+            lblDeviceStatus.ForeColor = Color.Green
+            lblDeviceStatus.Text = String.Format("Writer Connected! Number of devices found: {0:D}", NumDevices)
 
             DeviceStatus = True
         Else
             NumDevices = 0
             DeviceStatus = False
-            txtWriteStatus.ForeColor = Color.Red
-            txtWriteStatus.Text = String.Format("Writer NOT found!! Number of devices found: {0:D}", NumDevices)
+            lblDeviceStatus.ForeColor = Color.Red
+            lblDeviceStatus.Text = String.Format("Writer NOT found!! Number of devices found: {0:D}", NumDevices)
         End If
 
         Return DeviceStatus
 
     End Function
-    Private Function GetTotalCharacters(parent As Control) As Integer
+    Private Function GetTotalCharacters(parent As Control, excludedNames As HashSet(Of String)) As Integer
+
 
         Dim total As Integer = 0
-
-
         For Each ctrl As Control In parent.Controls
 
-            If TypeOf ctrl Is FormTextboxes Then
+            If TypeOf ctrl Is FormTextboxes AndAlso Not excludedNames.Contains(ctrl.Name) Then
                 total += CType(ctrl, FormTextboxes).Text.Length
             ElseIf ctrl.HasChildren Then
-                total += GetTotalCharacters(ctrl)
+                total += GetTotalCharacters(ctrl, excludedNames)
             End If
 
         Next
@@ -161,8 +210,10 @@ Public Class MainForm
 
         If DisplayUSBDeviceStatus() <> False Then
 
-            Dim UniquieID As String = DisplayCardUID()
-            MessageBox.Show("The Unique ID is: " & UniquieID, "UID", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Dim UniqueID As String = DisplayCardUID()
+            MessageBox.Show("The Unique ID is: " & UniqueID, "UID", MessageBoxButtons.OK, MessageBoxIcon.Information)
+
+            Me.LblDetectedUID.Text = "Unique ID: " & UniqueID
         Else
             MessageBox.Show("Please check the status of the USB Writer!", "Check Status!", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End If
@@ -170,27 +221,43 @@ Public Class MainForm
     End Sub
     Private Sub BtnReadTag_Click(sender As Object, e As EventArgs) Handles btnReadTag.Click
 
-        Dim ReadCardData As New IdeasRW
-        Dim RWConnect As New IdeasRW
+        Dim ConnectRead As New IdeasRW
 
-        If RWConnect.ConnectUSBDWriter <> True Then
-            MessageBox.Show("Connection to USB writer not found!", "USB Writer Not Detected...", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-        Else
-            Dim NumDevices As Short = 1
+        ClearReadTextBoxes()
+        Dim Response As DialogResult = MessageBox.Show("Please verify USB R/W is connected and RFID tag is placed on the device.  Continue with the read process?",
+                                                       "Continue Reading?", MessageBoxButtons.OKCancel, MessageBoxIcon.Information)
 
-            txtWriteStatus.Text = String.Format("Writer Connected! Number of devices found: {0:D}", NumDevices)
+        If Response = DialogResult.OK Then
+
+
+            If ConnectRead.ConnectUSBDWriter <> True Then
+                MessageBox.Show("Connection to USB writer not found!", "USB Writer Not Detected...", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            Else
+                Dim NumDevices As Short = 1
+
+
+                lblDeviceStatus.Text = String.Format("Writer Connected! Number of devices found: {0:D}", NumDevices)
+
+                Dim statusFlag As Boolean = True
+                Dim delimString As StringBuilder
+                delimString = ConnectRead.ReadData()
+
+                If delimString.Length <> 0 Then
+                    Dim parseString() As String
+                    parseString = delimString.ToString.Split("|")
+
+                    PutFormData(parseString)
+                    MessageBox.Show("RFID Tag read complete!", "Completed!", MessageBoxButtons.OK, MessageBoxIcon.Information)
+
+                    'Dim UniqueID As String = DisplayCardUID()
+                    'Me.LblDetectedUID.Text = "Unique ID: " & UniqueID
+                Else
+                    MessageBox.Show("RFID Tag read incomplete!", "Read Failed!", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End If
+
+            End If
+
         End If
-
-
-        Dim delimString As StringBuilder
-        delimString = ReadCardData.ReadData
-
-        Dim parseString() As String
-        parseString = delimString.ToString.Split("|")
-
-        PutFormData(parseString)
-
-        MessageBox.Show("Read Complete")
 
     End Sub
 
@@ -213,11 +280,12 @@ Public Class MainForm
         fieldBuilder.Append(DELIM).Append(EOS)
 
         ' Convert to string
-        Dim result As String = fieldBuilder.ToString()
+        Dim stringResult As String = fieldBuilder.ToString()
 
         ' Show the result (e.g., in a Label or MessageBox)
-        MessageBox.Show(result, "Combined Info")
-        Return result
+        MessageBox.Show(stringResult, "String Preview (HEX)...", MessageBoxButtons.OK, MessageBoxIcon.Information)
+
+        Return stringResult
 
     End Function
     Private Function PutFormData(TagData() As String)
@@ -237,18 +305,18 @@ Public Class MainForm
 
     Private Function DisplayCardUID() As String
 
-        Dim CardUId As New IdeasRW
-        Dim CardStatus As New IdeasRW
+        Dim CardInfo As New IdeasRW
 
-        CardStatus.GetCardStatus()
 
-        Dim uidHex As String = CardUId.GetCardUidHex
+        CardInfo.GetCardStatus()
+
+        Dim uidHex As String = CardInfo.GetCardUidHex
 
         If uidHex Is Nothing Then
             LblTagStatus.Text = "No RFID tag detected or read failed."
         Else
-            LblTagStatus.Text = "Card UID: " & uidHex
-            LblDetectedUID.Text = "Card UID: " & uidHex
+            'LblTagStatus.Text = "Card UID: " & uidHex
+            'LblDetectedUID.Text = "Card UID: " & uidHex
             txtIDSN.Text = uidHex
         End If
 
@@ -295,10 +363,11 @@ Public Class MainForm
 
         Me.txtTagType.Text = "NFC-MMFYB-55"
         Me.txtIDSN.Text = UniqueID
+        Me.LblDetectedUID.Text = "Unique ID: " & Me.txtIDSN.Text
         Me.txtObjectID.Text = "ILAa100001"
-        Me.txtOwner.Text = "John Sirico"
-        Me.txtSource.Text = "Grandpa"
-        Me.txtMessage.Text = "We are so proud of your achievments!  I hope enjoy your time with BetterLetter Books."
+        Me.txtOwner.Text = "Isabella Salerno"
+        Me.txtSource.Text = "Grandpa Ron and Grandma Jane"
+        Me.txtMessage.Text = "We love you Isabella and Go Irish!"
 
         Me.txtIDSN.Refresh()
 
@@ -327,31 +396,15 @@ Public Class MainForm
         Dim totalDevices As Short = TotalDevCount.GetDeviceCount()
 
     End Sub
-
-    Private Sub BtnConnectR_Click(sender As Object, e As EventArgs)
-
-        Dim RConnect As New IdeasRead
-
-        If RConnect.ConnectUSBReader() = True Then
-            Dim NumDevices As Short = RConnect.GetDeviceCountReader
-            txtReaderStatus.Text = String.Format("Playback READER Connected! Number of devices found: {0:D}", NumDevices)
-        Else
-            txtReaderStatus.Text = String.Format("Playback READER Not Connected! Number of devices found: {0:D}", 0)
-        End If
-
-    End Sub
     Private Sub GetDeviceName()
 
         Dim gDeviceNames As New IdeasRead
         Dim devicenames As StringBuilder = gDeviceNames.GetDeviceName
 
     End Sub
-
-
     Private Sub FileToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles FileToolStripMenuItem.Click
 
     End Sub
-
     Private Sub EnableBeepToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles EnableBeepToolStripMenuItem.Click
 
     End Sub
@@ -379,7 +432,6 @@ Public Class MainForm
         EnableToolStripMenuItem.Checked = False
 
     End Sub
-
     Private Sub BtnCheckBlank_Click(sender As Object, e As EventArgs) Handles BtnCheckBlank.Click
 
         Dim IsBlank As New IdeasRW
@@ -395,13 +447,17 @@ Public Class MainForm
     Private Sub BtnDisconWriter_Click(sender As Object, e As EventArgs) Handles BtnDisconWriter.Click
 
         Dim USBDevice As New IdeasRW
-        Dim numDevices As Integer = 0
 
         If USBDevice.DisconnectUSBDevice <> False Then
 
-            txtWriteStatus.ForeColor = Color.Red
-            txtWriteStatus.Text = String.Format("RFID WRITER Disconnected! Number of devices found: {0:D}", numDevices)
+            lblDeviceStatus.ForeColor = Color.Red
+            lblDeviceStatus.Text = "RFID WRITER Disconnected!"
 
         End If
+
+    End Sub
+
+    Private Sub BtnClrRTextBoxes_Click(sender As Object, e As EventArgs) Handles BtnClrRTextBoxes.Click
+        ClearReadTextBoxes()
     End Sub
 End Class

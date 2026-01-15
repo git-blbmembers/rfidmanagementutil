@@ -40,8 +40,7 @@ Partial Class MainForm
         Me.lblTagCapacity = New System.Windows.Forms.Label()
         Me.lblBytesWrite = New System.Windows.Forms.Label()
         Me.lblBytesRemaining = New System.Windows.Forms.Label()
-        Me.lblStatus = New System.Windows.Forms.Label()
-        Me.txtWriteStatus = New System.Windows.Forms.TextBox()
+        Me.lblDeviceStatus = New System.Windows.Forms.Label()
         Me.btnConnect = New System.Windows.Forms.Button()
         Me.btnGetID = New System.Windows.Forms.Button()
         Me.lblTagCap = New System.Windows.Forms.Label()
@@ -74,10 +73,9 @@ Partial Class MainForm
         Me.RFIDTimer1 = New System.Windows.Forms.Timer(Me.components)
         Me.lblReadPanel = New System.Windows.Forms.Label()
         Me.LblDetectedUID = New System.Windows.Forms.Label()
-        Me.txtReaderStatus = New System.Windows.Forms.TextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.BtnCheckBlank = New System.Windows.Forms.Button()
         Me.BtnDisconWriter = New System.Windows.Forms.Button()
+        Me.BtnClrRTextBoxes = New System.Windows.Forms.Button()
         Me.MenuStrip1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -215,54 +213,44 @@ Partial Class MainForm
         '
         Me.lblTagCapacity.AutoSize = True
         Me.lblTagCapacity.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
-        Me.lblTagCapacity.Location = New System.Drawing.Point(276, 46)
+        Me.lblTagCapacity.Location = New System.Drawing.Point(249, 46)
         Me.lblTagCapacity.Name = "lblTagCapacity"
-        Me.lblTagCapacity.Size = New System.Drawing.Size(73, 13)
+        Me.lblTagCapacity.Size = New System.Drawing.Size(100, 13)
         Me.lblTagCapacity.TabIndex = 16
-        Me.lblTagCapacity.Text = "Tag Capacity:"
+        Me.lblTagCapacity.Text = "Tag Capacity: 720k"
         Me.lblTagCapacity.UseMnemonic = False
         '
         'lblBytesWrite
         '
         Me.lblBytesWrite.AutoSize = True
-        Me.lblBytesWrite.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBytesWrite.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBytesWrite.ForeColor = System.Drawing.Color.Red
-        Me.lblBytesWrite.Location = New System.Drawing.Point(74, 472)
+        Me.lblBytesWrite.Location = New System.Drawing.Point(39, 472)
         Me.lblBytesWrite.Name = "lblBytesWrite"
-        Me.lblBytesWrite.Size = New System.Drawing.Size(91, 13)
+        Me.lblBytesWrite.Size = New System.Drawing.Size(77, 13)
         Me.lblBytesWrite.TabIndex = 17
         Me.lblBytesWrite.Text = "Bytes To Write"
         '
         'lblBytesRemaining
         '
         Me.lblBytesRemaining.AutoSize = True
-        Me.lblBytesRemaining.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBytesRemaining.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblBytesRemaining.ForeColor = System.Drawing.Color.Green
-        Me.lblBytesRemaining.Location = New System.Drawing.Point(242, 472)
+        Me.lblBytesRemaining.Location = New System.Drawing.Point(227, 472)
         Me.lblBytesRemaining.Name = "lblBytesRemaining"
-        Me.lblBytesRemaining.Size = New System.Drawing.Size(101, 13)
+        Me.lblBytesRemaining.Size = New System.Drawing.Size(86, 13)
         Me.lblBytesRemaining.TabIndex = 18
         Me.lblBytesRemaining.Text = "Bytes Remaining"
         '
-        'lblStatus
+        'lblDeviceStatus
         '
-        Me.lblStatus.AutoSize = True
-        Me.lblStatus.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblStatus.Location = New System.Drawing.Point(35, 563)
-        Me.lblStatus.Name = "lblStatus"
-        Me.lblStatus.Size = New System.Drawing.Size(91, 13)
-        Me.lblStatus.TabIndex = 19
-        Me.lblStatus.Text = "Device Status:"
-        '
-        'txtWriteStatus
-        '
-        Me.txtWriteStatus.BackColor = System.Drawing.SystemColors.Control
-        Me.txtWriteStatus.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtWriteStatus.Location = New System.Drawing.Point(124, 564)
-        Me.txtWriteStatus.Multiline = True
-        Me.txtWriteStatus.Name = "txtWriteStatus"
-        Me.txtWriteStatus.Size = New System.Drawing.Size(243, 39)
-        Me.txtWriteStatus.TabIndex = 20
+        Me.lblDeviceStatus.AutoSize = True
+        Me.lblDeviceStatus.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblDeviceStatus.Location = New System.Drawing.Point(35, 563)
+        Me.lblDeviceStatus.Name = "lblDeviceStatus"
+        Me.lblDeviceStatus.Size = New System.Drawing.Size(91, 13)
+        Me.lblDeviceStatus.TabIndex = 19
+        Me.lblDeviceStatus.Text = "Device Status:"
         '
         'btnConnect
         '
@@ -287,11 +275,11 @@ Partial Class MainForm
         '
         Me.lblTagCap.AutoSize = True
         Me.lblTagCap.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!)
-        Me.lblTagCap.Location = New System.Drawing.Point(643, 46)
+        Me.lblTagCap.Location = New System.Drawing.Point(613, 44)
         Me.lblTagCap.Name = "lblTagCap"
-        Me.lblTagCap.Size = New System.Drawing.Size(73, 13)
+        Me.lblTagCap.Size = New System.Drawing.Size(100, 13)
         Me.lblTagCap.TabIndex = 35
-        Me.lblTagCap.Text = "Tag Capacity:"
+        Me.lblTagCap.Text = "Tag Capacity: 720k"
         Me.lblTagCap.UseMnemonic = False
         '
         'Label2
@@ -418,7 +406,7 @@ Partial Class MainForm
         'lblBytesOnTag
         '
         Me.lblBytesOnTag.AutoSize = True
-        Me.lblBytesOnTag.Location = New System.Drawing.Point(643, 82)
+        Me.lblBytesOnTag.Location = New System.Drawing.Point(637, 76)
         Me.lblBytesOnTag.Name = "lblBytesOnTag"
         Me.lblBytesOnTag.Size = New System.Drawing.Size(73, 13)
         Me.lblBytesOnTag.TabIndex = 37
@@ -427,7 +415,7 @@ Partial Class MainForm
         'btnReadTag
         '
         Me.btnReadTag.Font = New System.Drawing.Font("Arial", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnReadTag.Location = New System.Drawing.Point(638, 491)
+        Me.btnReadTag.Location = New System.Drawing.Point(638, 497)
         Me.btnReadTag.Name = "btnReadTag"
         Me.btnReadTag.Size = New System.Drawing.Size(93, 27)
         Me.btnReadTag.TabIndex = 38
@@ -475,21 +463,21 @@ Partial Class MainForm
         '
         Me.EnableBeepToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.EnableToolStripMenuItem, Me.DisableToolStripMenuItem})
         Me.EnableBeepToolStripMenuItem.Name = "EnableBeepToolStripMenuItem"
-        Me.EnableBeepToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.EnableBeepToolStripMenuItem.Size = New System.Drawing.Size(139, 22)
         Me.EnableBeepToolStripMenuItem.Text = "Toggle Beep"
         '
         'EnableToolStripMenuItem
         '
         Me.EnableToolStripMenuItem.CheckOnClick = True
         Me.EnableToolStripMenuItem.Name = "EnableToolStripMenuItem"
-        Me.EnableToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.EnableToolStripMenuItem.Size = New System.Drawing.Size(116, 22)
         Me.EnableToolStripMenuItem.Text = "Enabled"
         '
         'DisableToolStripMenuItem
         '
         Me.DisableToolStripMenuItem.CheckOnClick = True
         Me.DisableToolStripMenuItem.Name = "DisableToolStripMenuItem"
-        Me.DisableToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.DisableToolStripMenuItem.Size = New System.Drawing.Size(116, 22)
         Me.DisableToolStripMenuItem.Text = "Disable"
         '
         'btnBuildStr
@@ -522,9 +510,10 @@ Partial Class MainForm
         'LblTagStatus
         '
         Me.LblTagStatus.AutoSize = True
-        Me.LblTagStatus.Location = New System.Drawing.Point(38, 600)
+        Me.LblTagStatus.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LblTagStatus.Location = New System.Drawing.Point(35, 590)
         Me.LblTagStatus.Name = "LblTagStatus"
-        Me.LblTagStatus.Size = New System.Drawing.Size(62, 13)
+        Me.LblTagStatus.Size = New System.Drawing.Size(73, 13)
         Me.LblTagStatus.TabIndex = 45
         Me.LblTagStatus.Text = "Tag Status:"
         '
@@ -544,30 +533,12 @@ Partial Class MainForm
         'LblDetectedUID
         '
         Me.LblDetectedUID.AutoSize = True
-        Me.LblDetectedUID.Location = New System.Drawing.Point(533, 229)
+        Me.LblDetectedUID.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LblDetectedUID.Location = New System.Drawing.Point(413, 590)
         Me.LblDetectedUID.Name = "LblDetectedUID"
-        Me.LblDetectedUID.Size = New System.Drawing.Size(29, 13)
+        Me.LblDetectedUID.Size = New System.Drawing.Size(68, 13)
         Me.LblDetectedUID.TabIndex = 47
-        Me.LblDetectedUID.Text = "UID:"
-        '
-        'txtReaderStatus
-        '
-        Me.txtReaderStatus.BackColor = System.Drawing.SystemColors.Control
-        Me.txtReaderStatus.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.txtReaderStatus.Location = New System.Drawing.Point(503, 563)
-        Me.txtReaderStatus.Name = "txtReaderStatus"
-        Me.txtReaderStatus.Size = New System.Drawing.Size(219, 13)
-        Me.txtReaderStatus.TabIndex = 50
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(412, 563)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(91, 13)
-        Me.Label1.TabIndex = 52
-        Me.Label1.Text = "Device Status:"
+        Me.LblDetectedUID.Text = "Unique ID:"
         '
         'BtnCheckBlank
         '
@@ -588,15 +559,24 @@ Partial Class MainForm
         Me.BtnDisconWriter.Text = "Disconnect"
         Me.BtnDisconWriter.UseVisualStyleBackColor = True
         '
+        'BtnClrRTextBoxes
+        '
+        Me.BtnClrRTextBoxes.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.BtnClrRTextBoxes.Location = New System.Drawing.Point(416, 496)
+        Me.BtnClrRTextBoxes.Name = "BtnClrRTextBoxes"
+        Me.BtnClrRTextBoxes.Size = New System.Drawing.Size(108, 28)
+        Me.BtnClrRTextBoxes.TabIndex = 55
+        Me.BtnClrRTextBoxes.Text = "&Clear"
+        Me.BtnClrRTextBoxes.UseVisualStyleBackColor = True
+        '
         'MainForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(779, 643)
+        Me.Controls.Add(Me.BtnClrRTextBoxes)
         Me.Controls.Add(Me.BtnDisconWriter)
         Me.Controls.Add(Me.BtnCheckBlank)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.txtReaderStatus)
         Me.Controls.Add(Me.LblDetectedUID)
         Me.Controls.Add(Me.lblReadPanel)
         Me.Controls.Add(Me.LblTagStatus)
@@ -620,8 +600,7 @@ Partial Class MainForm
         Me.Controls.Add(Me.Label7)
         Me.Controls.Add(Me.btnGetID)
         Me.Controls.Add(Me.btnConnect)
-        Me.Controls.Add(Me.txtWriteStatus)
-        Me.Controls.Add(Me.lblStatus)
+        Me.Controls.Add(Me.lblDeviceStatus)
         Me.Controls.Add(Me.lblBytesRemaining)
         Me.Controls.Add(Me.lblBytesWrite)
         Me.Controls.Add(Me.lblTagCapacity)
@@ -667,8 +646,7 @@ Partial Class MainForm
     Friend WithEvents lblTagCapacity As Label
     Friend WithEvents lblBytesWrite As Label
     Friend WithEvents lblBytesRemaining As Label
-    Friend WithEvents lblStatus As Label
-    Friend WithEvents txtWriteStatus As TextBox
+    Friend WithEvents lblDeviceStatus As Label
     Friend WithEvents btnConnect As Button
     Friend WithEvents btnGetID As Button
     Friend WithEvents lblTagCap As Label
@@ -696,13 +674,12 @@ Partial Class MainForm
     Friend WithEvents RFIDTimer1 As Timer
     Friend WithEvents lblReadPanel As Label
     Friend WithEvents LblDetectedUID As Label
-    Friend WithEvents txtReaderStatus As TextBox
     Friend WithEvents ToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents AdminHelpToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents EnableBeepToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents EnableToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents DisableToolStripMenuItem As ToolStripMenuItem
-    Friend WithEvents Label1 As Label
     Friend WithEvents BtnCheckBlank As Button
     Friend WithEvents BtnDisconWriter As Button
+    Friend WithEvents BtnClrRTextBoxes As Button
 End Class

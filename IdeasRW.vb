@@ -256,7 +256,6 @@ Public Class IdeasRW
         Dim asciiOut As New StringBuilder(capacity:=1024)
 
         Dim exitLoop As Boolean = False
-
         While blockPtr <= MaxBlock AndAlso Not exitLoop
             ' Skip trailer blocks (access bits/keys) and the first sector (0–3) if desired
             If (blockPtr Mod 4) <> TrailerIndex AndAlso blockPtr >= 4 Then
@@ -285,7 +284,9 @@ Public Class IdeasRW
                     End If
                 Else
                     ' Optional: log the error to see why nothing is appended
-                    ' Debug.WriteLine($"Read error at block {blockPtr}: 0x{rc:X}")
+                    MessageBox.Show($"Read error at block {blockPtr}: 0x{rc:X}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+
+                    Exit While
                 End If
             End If
 
